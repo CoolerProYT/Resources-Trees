@@ -21,7 +21,7 @@ public class DataGenerators {
         event.createProvider(ModModelProvider::new);
         event.createProvider(ModLanguageProvider::new);
         ModBlockTagGenerator blockTagGenerator = event.createProvider(ModBlockTagGenerator::new);
-        event.createReloadableRegistryObjects(new RegistrySetBuilder()
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(new RegistrySetBuilder()
                 .add(Registries.LOOT_TABLE, new ModLootTableProvider())
                 .add(RecipeProvider.asBootstrap(ModRecipeProvider::new)),
             Set.of("minecraft", Constants.MODID)

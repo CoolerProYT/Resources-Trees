@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.4.0.0
+
+- Updated to Minecraft 26.4.
+
 ## 26.3.0.0
 
 - Updated to Minecraft 26.3.

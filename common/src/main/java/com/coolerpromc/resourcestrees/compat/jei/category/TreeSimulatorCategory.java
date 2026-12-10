@@ -18,7 +18,7 @@ import mezz.jei.api.recipe.types.IRecipeHolderType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -38,13 +38,13 @@ public class TreeSimulatorCategory extends AbstractRecipeCategory<RecipeHolder<T
 
     @Override
     public void draw(RecipeHolder<TreeSimulatorRecipe> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, 5, 5, 168, 77, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, 0, 0, 5, 5, 168, 77, 256, 256);
 
         tickCount++;
         int arrowWidth = (tickCount % 600) * 23 / 600;
 
         Identifier texture = Constants.id("textures/gui/progress.png");
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, 54, 30, 0, 0, arrowWidth, 16, 22, 16);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, 54, 30, 0, 0, arrowWidth, 16, 22, 16);
 
         guiGraphics.fill(56, 53, 75, 72, 0xFFC6C6C6);
 

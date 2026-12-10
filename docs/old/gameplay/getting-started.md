@@ -3,7 +3,7 @@
 ::: info Older versions
 These pages cover Resources Trees before 26.1.2.100: Minecraft **1.20.1** (Forge) and **1.21.1 – 1.21.11** (NeoForge, Fabric and Forge). The data shown comes from the last of these releases, for 1.21.11. Where older releases differ, the page says so.
 
-On Minecraft 26.1 or later, see the [26.3 docs](/gameplay/getting-started) or the [26.1 – 26.2 docs](/v2601/gameplay/getting-started).
+On Minecraft 26.1 or later, see the [26.3 – 26.4 docs](/gameplay/getting-started) or the [26.1 – 26.2 docs](/v2601/gameplay/getting-started).
 :::
 
 Resources Trees adds trees that grow resources. Each tree combines a **resource type** (what it drops) with a **tree type** (what shape it grows as), so an *Iron Oak Sapling* grows into an oak whose leaves drop iron.

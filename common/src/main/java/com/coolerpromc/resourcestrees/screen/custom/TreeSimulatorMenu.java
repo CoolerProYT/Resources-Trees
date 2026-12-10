@@ -44,13 +44,13 @@ public class TreeSimulatorMenu extends AbstractContainerMenu {
         addPlayerHotbar(playerInventory);
         addDataSlots(this.data);
 
-        this.addSlot(new Slot(blockEntity.getInputHandler(), 0, 26, 35));
+        this.addSlot(new Slot(blockEntity.getInputHandler(), 0, 26, 35, Slot.Section.INPUT));
 
         for (int i = 0; i < blockEntity.getOutputHandler().getContainerSize(); i++){
             this.addSlot(new OutputSlot(blockEntity.getOutputHandler(), i, 98 + 18 * (i % 3), 17 + (i / 3) * 18));
         }
 
-        this.addSlot(new Slot(blockEntity.getAxeHandler(), 0, 62, 59));
+        this.addSlot(new Slot(blockEntity.getAxeHandler(), 0, 62, 59, Slot.Section.SECOND_INPUT));
     }
 
     @Override
@@ -89,14 +89,14 @@ public class TreeSimulatorMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 102 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 102 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 160));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 160, Slot.Section.HOTBAR));
         }
     }
 

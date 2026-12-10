@@ -41,7 +41,7 @@ config/resourcestrees/tree_type/<name>.json
 | Field | Required | Default | Description                                                                                                                                                    |
 |---|---|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `name` | ✅ | — | Unique identifier (e.g. `"oak"`, `"birch"`)                                                                                                                    |
-| `treeGrowerName` | ✅ | — | A vanilla sapling grower: `"oak"`, `"spruce"`, `"birch"`, `"jungle"`, `"acacia"`, `"dark_oak"`, `"cherry"`, `"pale_oak"`, `"mangrove"` or `"azalea"`. Custom grower types need 26.3. |
+| `treeGrowerName` | ✅ | — | A vanilla sapling grower: `"oak"`, `"spruce"`, `"birch"`, `"jungle"`, `"acacia"`, `"dark_oak"`, `"cherry"`, `"pale_oak"`, `"mangrove"` or `"azalea"`. Custom grower types need 26.3 or later. |
 | `saplingTexture` | ✅ | — | Resource location of the model/texture to use for the sapling block/item                                                                                       |
 | `leavesTexture` | ✅ | — | Resource location of the model/texture to use for the leaves block/item                                                                                        |
 | `originalSapling` | ✅ | — | Registry name of the vanilla sapling to copy block properties from                                                                                             |

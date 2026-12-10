@@ -16,7 +16,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.grower.TreeGrower;
+import com.coolerpromc.resourcestrees.api.grower.GrowerTypes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
@@ -31,7 +31,7 @@ public class ResourcesSaplingBlock extends SaplingBlock {
     private final TreeType treeType;
 
     public ResourcesSaplingBlock(Properties properties, ResourcesType resourcesType, TreeType treeType) {
-        super(TreeGrower.GROWERS.get(treeType.treeGrowerName()), properties);
+        super(GrowerTypes.getGrower(treeType.treeGrowerName()), properties);
         this.resourcesType = resourcesType;
         this.treeType = treeType;
     }

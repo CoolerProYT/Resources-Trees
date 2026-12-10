@@ -1,5 +1,6 @@
 package com.coolerpromc.resourcestrees.api.grower;
 
+import net.minecraft.world.level.block.grower.TreeGrower;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.Map;
 public final class GrowerTypes {
     protected static final List<GrowerType> TYPES = new ArrayList<>();
     protected static final Map<String, GrowerType> TYPE_BY_NAME = new HashMap<>();
+    protected static final Map<String, TreeGrower> GROWER_BY_NAME = new HashMap<>();
 
     /**
      * Returns an immutable snapshot of all registered {@link GrowerType}s.
@@ -29,5 +31,15 @@ public final class GrowerTypes {
      */
     public static GrowerType getType(String name){
         return TYPE_BY_NAME.get(name);
+    }
+
+    /**
+     * Looks up the vanilla {@link TreeGrower} built for a registered {@link GrowerType}.
+     *
+     * @param name the unique name of the grower type whose {@link TreeGrower} should be retrieved
+     * @return the matching {@link TreeGrower}, or {@code null} if none was built under that name
+     */
+    public static TreeGrower getGrower(String name){
+        return GROWER_BY_NAME.get(name);
     }
 }

@@ -1,7 +1,7 @@
 # Getting Started
 
 ::: info Minecraft 26.1 – 26.2
-These pages are for Resources Trees 26.1.2.100 and later on Minecraft 26.1 and 26.2. Playing on 26.3? See the [current docs](/gameplay/getting-started), which add custom grower types, leaf particle and sound settings, and the Poplar tree. Coming from an older version? See [Updating Old Versions](./updating).
+These pages are for Resources Trees 26.1.2.100 and later on Minecraft 26.1 and 26.2. Playing on 26.3 or 26.4? See the [current docs](/gameplay/getting-started), which add custom grower types, leaf particle and sound settings, and the Poplar tree. Coming from an older version? See [Updating Old Versions](./updating).
 :::
 
 Resources Trees adds trees that grow resources. Each tree combines a **resource type** (what it drops) with a **tree type** (what shape it grows as), so an *Iron Oak Sapling* grows into an oak whose leaves drop iron.

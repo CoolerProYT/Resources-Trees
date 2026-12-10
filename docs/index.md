@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Resources Trees
   text: Grow your resources instead of mining them
-  tagline: Plant saplings that drop iron, diamonds, mob loot and more. Automate them in the Tree Simulator. For Minecraft 26.3 on Fabric and NeoForge.
+  tagline: Plant saplings that drop iron, diamonds, mob loot and more. Automate them in the Tree Simulator. For Minecraft 26.4 on Fabric and NeoForge.
   image:
     src: /logo.png
     alt: Resources Trees

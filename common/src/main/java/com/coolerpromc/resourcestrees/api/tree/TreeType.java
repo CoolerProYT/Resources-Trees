@@ -5,6 +5,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 
+import java.util.Optional;
+
 /**
  * Defines the visual appearance and structural properties of a tree shape used by resource trees.
  * <p>
@@ -38,9 +40,9 @@ import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
  * @param leavesBlockSoundPlayer the {@link AmbientLeavesBlockSoundPlayer} controlling the ambient (rustling) sounds
  *                         emitted by this tree type's leaves blocks. Serialized from the optional JSON field
  *                         {@code "ambient_leaves_block_sound_player"} and defaults to
- *                         {@link AmbientLeavesBlockSoundPlayer#noAmbientSound()} (no ambient sound).
+ *                         {@link Optional#empty()} (no ambient sound).
  */
-public record TreeType(String name, String treeGrowerName, Identifier saplingTexture, Identifier leavesTexture, String originalSapling, String originalLeaves, String log, float particle, AmbientLeavesBlockSoundPlayer leavesBlockSoundPlayer) {
+public record TreeType(String name, String treeGrowerName, Identifier saplingTexture, Identifier leavesTexture, String originalSapling, String originalLeaves, String log, float particle, Optional<AmbientLeavesBlockSoundPlayer> leavesBlockSoundPlayer) {
     public static final Codec<TreeType> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("name").forGetter(TreeType::name),
             Codec.STRING.fieldOf("treeGrowerName").forGetter(TreeType::treeGrowerName),
@@ -50,7 +52,7 @@ public record TreeType(String name, String treeGrowerName, Identifier saplingTex
             Codec.STRING.fieldOf("originalLeaves").forGetter(TreeType::originalLeaves),
             Codec.STRING.fieldOf("log").forGetter(TreeType::log),
             Codec.FLOAT.optionalFieldOf("particle", 0.01f).forGetter(TreeType::particle),
-            AmbientLeavesBlockSoundPlayer.CODEC.optionalFieldOf("ambient_leaves_block_sound_player", AmbientLeavesBlockSoundPlayer.noAmbientSound()).forGetter(TreeType::leavesBlockSoundPlayer)
+            AmbientLeavesBlockSoundPlayer.CODEC.optionalFieldOf("ambient_leaves_block_sound_player").forGetter(TreeType::leavesBlockSoundPlayer)
     ).apply(instance, TreeType::new));
 
     public static class Builder {
@@ -62,7 +64,7 @@ public record TreeType(String name, String treeGrowerName, Identifier saplingTex
         private final String originalLeaves;
         private final String log;
         private float particle = 0.01f;
-        private AmbientLeavesBlockSoundPlayer leavesBlockSoundPlayer = AmbientLeavesBlockSoundPlayer.noAmbientSound();
+        private Optional<AmbientLeavesBlockSoundPlayer> leavesBlockSoundPlayer = Optional.empty();
 
         public Builder(String name, String treeGrowerName, Identifier saplingTexture, Identifier leavesTexture, String originalSapling, String originalLeaves, String log) {
             this.name = name;
@@ -89,13 +91,13 @@ public record TreeType(String name, String treeGrowerName, Identifier saplingTex
 
         /**
          * Sets the {@link AmbientLeavesBlockSoundPlayer} controlling the ambient (rustling) sounds emitted by this
-         * tree type's leaves blocks. Defaults to {@link AmbientLeavesBlockSoundPlayer#noAmbientSound()} if not set.
+         * tree type's leaves blocks. Defaults to no ambient sound if not set.
          *
          * @param leavesBlockSoundPlayer the ambient leaves sound player
          * @return this builder for chaining
          */
         public Builder leavesBlockSoundPlayer(AmbientLeavesBlockSoundPlayer leavesBlockSoundPlayer) {
-            this.leavesBlockSoundPlayer = leavesBlockSoundPlayer;
+            this.leavesBlockSoundPlayer = Optional.ofNullable(leavesBlockSoundPlayer);
             return this;
         }
 

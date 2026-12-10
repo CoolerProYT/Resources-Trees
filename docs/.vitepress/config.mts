@@ -5,7 +5,7 @@ const base = process.env.DOCS_BASE ?? '/Resources-Trees/'
 
 export default defineConfig({
   title: 'Resources Trees',
-  description: 'Resource-producing trees for Minecraft 26.3: saplings, leaf fragments, the Tree Simulator and custom tree configs.',
+  description: 'Resource-producing trees for Minecraft 26.4: saplings, leaf fragments, the Tree Simulator and custom tree configs.',
   base,
   cleanUrls: true,
   lastUpdated: true,
@@ -128,7 +128,7 @@ export default defineConfig({
       { icon: 'discord', link: 'https://discord.gg/hvFfqsqQm8' },
     ],
     editLink: {
-      pattern: 'https://github.com/CoolerProYT/Resources-Trees/edit/26.3/docs/:path',
+      pattern: 'https://github.com/CoolerProYT/Resources-Trees/edit/26.4/docs/:path',
       text: 'Edit this page on GitHub',
     },
     search: { provider: 'local' },

@@ -1,4 +1,4 @@
-// Vanilla world-gen data the builders offer as presets, copied from the Minecraft 26.3 sources
+// Vanilla world-gen data the builders offer as presets, copied from the Minecraft 26.4 sources
 // (TreeGrower, TreeFeatures). Mojang's code is not in this repository, so update these by hand after a port.
 
 export interface WeightedFeature {
@@ -44,7 +44,7 @@ export const VANILLA_TREE_FEATURES = [
   'red_poplar', 'orange_poplar', 'yellow_poplar', 'red_poplar_leaf_litter', 'orange_poplar_leaf_litter', 'yellow_poplar_leaf_litter',
 ].map((path) => `minecraft:${path}`)
 
-/** The only vanilla leaves ambience in 26.3, used by poplar leaves. The tag is written without `#` in this codec. */
+/** The only vanilla leaves ambience in 26.4, used by poplar leaves. The tag is written without `#` in this codec. */
 export const POPLAR_AMBIENCE = {
   ambient_sound: 'minecraft:block.poplar_leaves.ambient',
   satisfying_blocks: 'minecraft:required_for_poplar_leaf_ambience',

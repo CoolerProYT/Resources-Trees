@@ -57,7 +57,7 @@ config/resourcestrees/tree_type/<name>.json
 
 ### Ambient leaves sound
 
-The optional `ambient_leaves_block_sound_player` object uses Minecraft's vanilla `AmbientLeavesBlockSoundPlayer` format. In 26.3 the only vanilla leaves ambience is `minecraft:block.poplar_leaves.ambient`, which poplar leaves play near the blocks in `minecraft:required_for_poplar_leaf_ambience`. All of its fields are optional:
+The optional `ambient_leaves_block_sound_player` object uses Minecraft's vanilla `AmbientLeavesBlockSoundPlayer` format. In 26.4 the only vanilla leaves ambience is `minecraft:block.poplar_leaves.ambient`, which poplar leaves play near the blocks in `minecraft:required_for_poplar_leaf_ambience`. All of its fields are optional:
 
 | Field | Default | Description |
 |---|---|---|

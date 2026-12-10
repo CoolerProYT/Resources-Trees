@@ -12,7 +12,13 @@ import com.coolerpromc.resourcestrees.client.tint.ResourcesTypesTintSource;
 import com.coolerpromc.resourcestrees.event.ModRecipeReceived;
 import com.coolerpromc.resourcestrees.screen.ModMenuTypes;
 import com.coolerpromc.resourcestrees.screen.custom.TreeSimulatorScreen;
+import com.coolerpromc.resourcestrees.block.entity.custom.TreeSimulatorBlockEntity;
+import com.coolerpromc.resourcestrees.block.entity.renderstate.TreeSimulatorRenderState;
+import com.coolerpromc.resourcestrees.screen.custom.TreeSimulatorMenu;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.resources.Identifier;
@@ -28,6 +34,7 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.HashMap;
 import java.util.List;
@@ -44,8 +51,10 @@ public class NeoForgeResourcesTreesClient {
     }
 
     @SubscribeEvent
-    public static void onRegisterColorHandlersItemTintSources(RegisterColorHandlersEvent.ItemTintSources event) {
-        event.register(Identifier.fromNamespaceAndPath(MODID, "resources_type_tint"), ResourcesTypeTintSource.MAP_CODEC);
+    public static void onRegister(RegisterEvent event) {
+        event.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath(MODID, "resources_type_tint"), () -> ResourcesTypeTintSource.MAP_CODEC);
+        event.register(ClientRegistries.MENU_SCREEN, ModMenuTypes.TREE_SIMULATOR.id(), () -> (MenuScreens.ScreenConstructor<TreeSimulatorMenu, TreeSimulatorScreen>) TreeSimulatorScreen::new);
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.TREE_SIMULATOR_BE.id(), () -> (BlockEntityRendererProvider<TreeSimulatorBlockEntity, TreeSimulatorRenderState>) TreeSimulatorBlockEntityRenderer::new);
     }
 
     @SubscribeEvent
@@ -54,15 +63,6 @@ public class NeoForgeResourcesTreesClient {
         event.register(List.of(BlockTintSources.constant(-1), new ResourcesTypesTintSource()), ModBlocks.SAPLINGS.stream().map(Supplier::get).toArray(Block[]::new));
     }
 
-    @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenuTypes.TREE_SIMULATOR.get(), TreeSimulatorScreen::new);
-    }
-
-    @SubscribeEvent
-    public static void onEntityRenderersRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.TREE_SIMULATOR_BE.get(), TreeSimulatorBlockEntityRenderer::new);
-    }
 
     @SubscribeEvent
     public static void onRecipesReceived(RecipesReceivedEvent event) {

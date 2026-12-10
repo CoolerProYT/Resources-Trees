@@ -37,11 +37,11 @@ dependencies {
 ### `gradle.properties`
 
 ```properties
-minecraft_version=26.3
-resourcestrees_version=26.3.0.0
+minecraft_version=26.4
+resourcestrees_version=26.4.0.0
 ```
 
-Replace `26.3.0.0` with the actual latest version.
+Replace `26.4.0.0` with the actual latest version.
 
 ## Implementing the Plugin
 
@@ -74,7 +74,7 @@ public class MyPlugin implements IResourcesTreesPlugin {
                 "minecraft:oak_log"                                   // log
         )
                 .particle(0.02f)                                      // optional, defaults to 0.01
-                .leavesBlockSoundPlayer(AmbientLeavesBlockSoundPlayer.noAmbientSound())  // optional
+                .leavesBlockSoundPlayer(AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.REQUIRED_FOR_POPLAR_LEAF_AMBIENCE))  // optional
                 .build());
     }
 
@@ -146,7 +146,7 @@ Add your class to the `resources_trees_plugin` entrypoint in `fabric.mod.json`:
 | `originalLeaves` | ✅ | — | Registry name of the vanilla leaves to copy properties from |
 | `log` | ✅ | — | Registry name of the log block used as the trunk |
 | `particle` | ❌ | `0.01f` | Per-tick chance (`0.0`–`1.0`) for the leaves block to spawn falling tinted leaf particles |
-| `leavesBlockSoundPlayer` | ❌ | `AmbientLeavesBlockSoundPlayer.noAmbientSound()` | Controls the ambient rustling sound emitted by the leaves block |
+| `leavesBlockSoundPlayer` | ❌ | `Optional.empty()` (no ambient sound); on 26.3 the component is not `Optional` and defaults to `AmbientLeavesBlockSoundPlayer.noAmbientSound()` | Controls the ambient rustling sound emitted by the leaves block |
 
 ::: tip
 Use `TreeType.Builder` for the required parameters and set `particle` and `leavesBlockSoundPlayer` with its methods only when you need them. The record's own constructor takes all nine parameters.

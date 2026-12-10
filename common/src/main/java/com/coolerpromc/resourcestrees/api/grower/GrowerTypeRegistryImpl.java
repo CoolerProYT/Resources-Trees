@@ -17,10 +17,30 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 @ApiStatus.Internal
 public class GrowerTypeRegistryImpl implements IGrowerTypeRegistry{
     public static final GrowerTypeRegistryImpl INSTANCE = new GrowerTypeRegistryImpl();
+
+    /**
+     * The vanilla growers, by the name they used to be registered under in {@code TreeGrower.GROWERS}, which
+     * Minecraft removed in 26.4. Tree types referencing a vanilla grower name ("oak", "birch", ...) resolve
+     * through here; a registered {@link GrowerType} with the same name overrides it.
+     */
+    private static final Map<String, TreeGrower> VANILLA_GROWERS = Map.ofEntries(
+            Map.entry("oak", TreeGrower.OAK),
+            Map.entry("spruce", TreeGrower.SPRUCE),
+            Map.entry("mangrove", TreeGrower.MANGROVE),
+            Map.entry("azalea", TreeGrower.AZALEA),
+            Map.entry("birch", TreeGrower.BIRCH),
+            Map.entry("jungle", TreeGrower.JUNGLE),
+            Map.entry("acacia", TreeGrower.ACACIA),
+            Map.entry("cherry", TreeGrower.CHERRY),
+            Map.entry("dark_oak", TreeGrower.DARK_OAK),
+            Map.entry("pale_oak", TreeGrower.PALE_OAK),
+            Map.entry("poplar", TreeGrower.POPLAR)
+    );
 
     public static void registerGrowerTypes(){
         Services.PLATFORM.plugins().forEach(plugin -> {
@@ -34,7 +54,8 @@ public class GrowerTypeRegistryImpl implements IGrowerTypeRegistry{
 
         registerFromConfig();
 
-        GrowerTypes.getTypes().forEach(type -> new TreeGrower(type.name(), WeightedList.of(type.trees()), WeightedList.of(type.megaTrees()), WeightedList.of(type.flowerTrees()), type.shortestTreeType().orElse(null)));
+        GrowerTypes.GROWER_BY_NAME.putAll(VANILLA_GROWERS);
+        GrowerTypes.getTypes().forEach(type -> GrowerTypes.GROWER_BY_NAME.put(type.name(), new TreeGrower(WeightedList.of(type.trees()), WeightedList.of(type.megaTrees()), WeightedList.of(type.flowerTrees()), type.shortestTreeType().orElse(null))));
     }
 
     private static void registerFromConfig(){

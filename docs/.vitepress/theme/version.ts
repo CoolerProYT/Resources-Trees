@@ -12,7 +12,7 @@ import { createApi, type Api, type Dataset } from './resourcestrees'
  * A new entry is only needed when the mod's content changes, not for every Minecraft port.
  */
 export const VERSIONS = [
-  { key: 'current', label: 'Minecraft 26.3', path: '/', api: createApi(current as unknown as Dataset) },
+  { key: 'current', label: 'Minecraft 26.3 – 26.4', path: '/', api: createApi(current as unknown as Dataset) },
   { key: 'v2601', label: 'Minecraft 26.1 – 26.2', path: '/v2601/', api: createApi(v2601 as unknown as Dataset) },
   { key: 'old', label: 'Older versions', path: '/old/', api: createApi(old as unknown as Dataset) },
 ] as const

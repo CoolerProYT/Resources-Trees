@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class OutputSlot extends Slot {
     public OutputSlot(Container container, int index, int xPosition, int yPosition) {
-        super(container, index, xPosition, yPosition);
+        super(container, index, xPosition, yPosition, Slot.Section.RESULT);
     }
 
     @Override

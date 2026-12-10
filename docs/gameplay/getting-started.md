@@ -16,7 +16,7 @@ Resources Trees adds trees that grow resources. Each tree combines a **resource 
 
 ## Install
 
-1. Install [Fabric](https://fabricmc.net/) with Fabric API, or [NeoForge](https://neoforged.net/), for Minecraft **26.3**.
+1. Install [Fabric](https://fabricmc.net/) with Fabric API, or [NeoForge](https://neoforged.net/), for Minecraft **26.3** or **26.4**.
 2. Put the Resources Trees jar for your loader in your `mods` folder. Its config library is bundled inside.
 3. Optional: add [JEI](https://modrinth.com/mod/jei) to browse every sapling and Tree Simulator recipe in game.
 

@@ -5,11 +5,14 @@ import com.coolerpromc.resourcestrees.block.ModBlocks;
 import com.coolerpromc.resourcestrees.block.custom.AbstractResourcesLeavesBlock;
 import com.coolerpromc.resourcestrees.block.custom.ResourcesSaplingBlock;
 import com.coolerpromc.resourcestrees.block.entity.ModBlockEntities;
+import com.coolerpromc.resourcestrees.block.entity.custom.TreeSimulatorBlockEntity;
 import com.coolerpromc.resourcestrees.block.entity.renderer.TreeSimulatorBlockEntityRenderer;
+import com.coolerpromc.resourcestrees.block.entity.renderstate.TreeSimulatorRenderState;
 import com.coolerpromc.resourcestrees.client.tint.ResourcesTypeTintSource;
 import com.coolerpromc.resourcestrees.client.tint.ResourcesTypesTintSource;
 import com.coolerpromc.resourcestrees.event.ModRecipeReceived;
 import com.coolerpromc.resourcestrees.screen.ModMenuTypes;
+import com.coolerpromc.resourcestrees.screen.custom.TreeSimulatorMenu;
 import com.coolerpromc.resourcestrees.screen.custom.TreeSimulatorScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey;
@@ -19,13 +22,14 @@ import net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.impl.recipe.sync.SynchronizedRecipesImpl;
-import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.block.dispatch.SingleVariant;
 import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeMap;
@@ -39,15 +43,15 @@ import java.util.function.Supplier;
 public class FabricResourcesTreesClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        ItemTintSources.ID_MAPPER.put(Constants.id("resources_type_tint"), ResourcesTypeTintSource.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Constants.id("resources_type_tint"), ResourcesTypeTintSource.MAP_CODEC);
 
         BlockColorRegistry.register(List.of(new ResourcesTypesTintSource()), ModBlocks.LEAVES.stream().map(Supplier::get).toArray(Block[]::new));
 
         BlockColorRegistry.register(List.of((_) -> 0xFFFFFFFF, new ResourcesTypesTintSource()), ModBlocks.SAPLINGS.stream().map(Supplier::get).toArray(Block[]::new));
 
-        MenuScreens.register(ModMenuTypes.TREE_SIMULATOR.get(), TreeSimulatorScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, ModMenuTypes.TREE_SIMULATOR.id(), (MenuScreens.ScreenConstructor<TreeSimulatorMenu, TreeSimulatorScreen>) TreeSimulatorScreen::new);
 
-        BlockEntityRenderers.register(ModBlockEntities.TREE_SIMULATOR_BE.get(), TreeSimulatorBlockEntityRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.TREE_SIMULATOR_BE.id(), (BlockEntityRendererProvider<TreeSimulatorBlockEntity, TreeSimulatorRenderState>) TreeSimulatorBlockEntityRenderer::new);
 
         ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> {
             SynchronizedRecipesImpl impl = (SynchronizedRecipesImpl) recipes;

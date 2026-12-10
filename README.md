@@ -123,7 +123,7 @@ Add `resources_trees_plugin` entrypoint to `fabric.mod.json`
 | Parameter | Description                                                        |
 |---|--------------------------------------------------------------------|
 | `name` | Unique identifier (e.g. `"oak"`, `"birch"`)                        |
-| `treeGrowerName` | Must match a key in `TreeGrower.GROWERS` (e.g. `"oak"`)            |
+| `treeGrowerName` | Must match the `name` of a registered grower type (e.g. `"oak"`)   |
 | `saplingTexture` | `Identifier` of the sapling texture                          |
 | `leavesTexture` | `Identifier` of the leaves texture                                 |
 | `originalSapling` | Registry name of the vanilla sapling to copy block properties from |
