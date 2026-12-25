@@ -1,2 +1,2 @@
-- Tree Simulator now work with unbreaking and fortune enchantment
-- Added config to disable axe durability using in tree simulator
+- Added Scorched Guns 2 support: Anthralite, Sulfur, Vehement Coal, Niter and Phosphor trees
+- The new trees only load when Scorched Guns 2 is installed

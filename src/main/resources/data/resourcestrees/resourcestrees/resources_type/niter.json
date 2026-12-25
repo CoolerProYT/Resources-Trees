@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "scguns"
+    }
+  ],
+  "color": -1847356,
+  "leafDropChance": 0.25,
+  "material": "scguns:niter_block",
+  "saplingDropChance": 0.125,
+  "treeSimulatorTicks": 1000,
+  "weight": 5
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "scguns"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "scguns:sulfur_block"
+    },
+    "B": {
+      "item": "minecraft:birch_sapling"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "components": {
+      "resourcestrees:resources_type": "resourcestrees:sulfur"
+    },
+    "count": 1,
+    "id": "resourcestrees:resources_birch_sapling"
+  }
+}
