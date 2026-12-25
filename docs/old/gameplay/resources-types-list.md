@@ -12,6 +12,7 @@ Use the tree buttons to preview the sapling and leaves in each shape.
 
 ::: info Version differences
 - **1.20.1** has 45 types: there is no Breeze.
+- **1.21.1 NeoForge** adds 5 more types when Scorched Guns 2 is installed. See [Mod Support](./mod-support).
 - `weight` is required in the files but has no effect.
 :::
 

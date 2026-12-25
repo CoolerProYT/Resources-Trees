@@ -68,6 +68,7 @@ export default defineConfig({
             { text: 'Leaf Fragments', link: '/old/gameplay/leaf-fragments' },
             { text: 'Tree Simulator', link: '/old/gameplay/tree-simulator' },
             { text: 'Essence Items', link: '/old/gameplay/essence-items' },
+            { text: 'Mod Support', link: '/old/gameplay/mod-support' },
           ],
         },
         {

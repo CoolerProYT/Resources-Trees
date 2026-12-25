@@ -7,6 +7,7 @@ import EssenceTable from './components/EssenceTable.vue'
 import FragmentRecipes from './components/FragmentRecipes.vue'
 import GrowerTypeBuilder from './components/GrowerTypeBuilder.vue'
 import ItemSlot from './components/ItemSlot.vue'
+import ModSupportTable from './components/ModSupportTable.vue'
 import RecipeCard from './components/RecipeCard.vue'
 import ResourceTypeBuilder from './components/ResourceTypeBuilder.vue'
 import ResourceTypeTable from './components/ResourceTypeTable.vue'
@@ -28,6 +29,7 @@ export default {
     app.component('FragmentRecipes', FragmentRecipes)
     app.component('GrowerTypeBuilder', GrowerTypeBuilder)
     app.component('ItemSlot', ItemSlot)
+    app.component('ModSupportTable', ModSupportTable)
     app.component('RecipeCard', RecipeCard)
     app.component('ResourceTypeBuilder', ResourceTypeBuilder)
     app.component('ResourceTypeTable', ResourceTypeTable)

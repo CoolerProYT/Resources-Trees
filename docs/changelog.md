@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 (Minecraft 1.21.1, NeoForge)
+
+- Added [Scorched Guns 2 support](/old/gameplay/mod-support): Anthralite, Sulfur, Vehement Coal, Niter and Phosphor trees. They only load when Scorched Guns 2 is installed.
+
 ## 26.4.0.0
 
 - Updated to Minecraft 26.4.

@@ -49,4 +49,5 @@ Put a sapling in a **[Tree Simulator](./tree-simulator)** with an axe, and it ha
 
 - [Sapling explorer](./explorer): pick any sapling and see its recipe, drops and simulator output
 - [Resources types](./resources-types-list): every resource type and tree shape
+- [Mod support](./mod-support): extra trees for other mods
 - [Custom resources types](../datapacks/resources-types): add your own with a datapack
